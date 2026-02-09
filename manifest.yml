@@ -1,0 +1,46 @@
+modules:
+  jira:issueAssigned:
+    - key: on-issue-assigned
+      function: onIssueAssigned
+      events:
+        - avi:jira:assigned:issue
+
+  jira:issueUpdated:
+    - key: on-issue-updated
+      function: onIssueUpdated
+      events:
+        - avi:jira:updated:issue
+
+  jira:issueCommented:
+    - key: on-comment-created
+      function: onCommentCreated
+      events:
+        - avi:jira:commented:issue
+
+  scheduledTrigger:
+    - key: poll-devin-sessions
+      function: pollSessions
+      interval: minute
+
+  function:
+    - key: onIssueAssigned
+      handler: index.onIssueAssigned
+    - key: onIssueUpdated
+      handler: index.onIssueUpdated
+    - key: onCommentCreated
+      handler: index.onCommentCreated
+    - key: pollSessions
+      handler: index.pollSessions
+
+app:
+  id: ari:cloud:ecosystem::app/TBD
+  name: "Devin's Jira Integration 2.0"
+
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+  external:
+    fetch:
+      backend:
+        - https://api.devin.ai

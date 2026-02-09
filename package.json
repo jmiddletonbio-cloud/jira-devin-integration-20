@@ -1,0 +1,23 @@
+{
+  "name": "jira-devin-integration-20",
+  "version": "1.0.0",
+  "description": "Devin's Jira Integration 2.0 — A Forge app that bridges Jira tickets to Devin AI sessions",
+  "main": "out/index.js",
+  "scripts": {
+    "build": "tsc",
+    "lint": "eslint src/ --ext .ts",
+    "lint:fix": "eslint src/ --ext .ts --fix",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@forge/api": "^7.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@typescript-eslint/eslint-plugin": "^7.0.0",
+    "@typescript-eslint/parser": "^7.0.0",
+    "eslint": "^8.57.0",
+    "typescript": "^5.4.0"
+  },
+  "license": "MIT"
+}
